@@ -1,0 +1,12 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+.git
+.gitignore
+**/.env
+.idea
+.vscode
+logs/
+playground/
+.claude/

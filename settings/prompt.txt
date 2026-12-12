@@ -1,0 +1,22 @@
+Extract the hourly power outage schedule (ГПВ) from the provided Ukrainian electricity provider article.
+
+Find all queue/sub-queue entries such as `1.1`, `1.2`, `2.1`, etc., and extract the outage time intervals associated with each one.
+
+Return ONLY a valid JSON object in this format:
+
+{
+"1.1": ["15:00 - 17:00", "23:00 - 24:00"],
+"1.2": ["01:00 - 03:00", "15:00 - 17:00", "23:00 - 24:00"]
+}
+
+Rules:
+
+* Each queue/sub-queue is a JSON key.
+* Each value is an array of its outage intervals, in the original order.
+* Preserve the time format exactly as written (`15:00`, `15.00`, etc.).
+* Split multiple intervals into separate array elements.
+* Ignore all unrelated dates, times, links, addresses, and other information.
+* Queue/sub-queue identifiers may contain Roman numerals. Convert them to Arabic numerals: `1.І` → `1.1`, `1.ІІ` → `1.2`, `2.ІІІ` → `2.3`, etc.
+* Do not add or modify information that is not present in the article.
+* If no schedule entries are found, return `{}`.
+* Return JSON only, with no explanations or Markdown.
